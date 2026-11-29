@@ -14,10 +14,10 @@
     "deploy": "npm run build:data && wrangler deploy"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250701.0",
+    "@cloudflare/workers-types": "^5.20261108.1",
     "@mdn/browser-compat-data": "latest",
-    "typescript": "^5.8.3",
+    "typescript": "^5.9.3",
     "web-features": "latest",
-    "wrangler": "^4.23.0"
+    "wrangler": "^4.158.0"
   }
 }
