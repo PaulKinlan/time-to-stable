@@ -46,6 +46,12 @@ Every HTML page supports clean Markdown and JSON representations:
 1. **Right-Censoring Aware**: Naive yearly averages understate recent-year wait times because slow features have not yet finished converging. Time to Stable reports cohort completion rates and computes **Kaplan–Meier survival probabilities** (1y, 2y, 5y) incorporating still-waiting features.
 2. **Median & Quantiles**: Time-to-stable distributions are heavily right-skewed; we report median, IQR, p90, and fast-follow share (≤30d) alongside mean.
 3. **Dual Granularity**: Compare either granular \`bcd\` spec keys (${Object.values(manifest.counts).reduce((a, b) => a + b, 0).toLocaleString("en-US")} keys) or user-facing \`web-features\` (${manifest.webFeatureCount} features).
+
+## Web Platform Observatory
+- [ChromeStatusLite](https://chromestatuslite.com): Fast, zero-JavaScript reader over Chrome Platform Status releases and deprecations
+- [iwanttouse.com](https://iwanttouse.com): Cross-browser feature support and Baseline availability lookup
+- [gendn](https://gendn.dev): Generated API reference documentation for Chrome features not yet on MDN
+- [Chrome Platform Showcase](https://chrome-platform-showcase.com): Interactive demos of new Chrome web platform features
 `;
   return markdownResponse(body);
 }

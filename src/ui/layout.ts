@@ -184,6 +184,13 @@ export function renderPageLayout(opts: PageLayoutOptions): string {
         <p>
           Read the <a href="https://paul.kinlan.me/what-is-new-on-the-web/">introductory article</a> or view the <a href="https://github.com/PaulKinlan/time-to-stable">source repository</a>.
         </p>
+        <p>
+          Observatory:
+          <a href="https://chromestatuslite.com" rel="noopener">ChromeStatusLite</a> ·
+          <a href="https://iwanttouse.com" rel="noopener">iwanttouse.com</a> ·
+          <a href="https://gendn.dev" rel="noopener">gendn</a> ·
+          <a href="https://chrome-platform-showcase.com" rel="noopener">Chrome Platform Showcase</a>
+        </p>
       </div>
       <div class="footer-links">
         <a href="/stories">Data Stories</a>
