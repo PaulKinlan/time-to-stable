@@ -298,6 +298,7 @@ export function featureToMarkdown(
       ...(wf.baselineLowDate ? [`- **Newly Available Date**: ${wf.baselineLowDate}`] : []),
       ...(wf.baselineHighDate ? [`- **Widely Available Date**: ${wf.baselineHighDate}`] : []),
       ...(wf.spec ? [`- **Specification**: ${wf.spec}`] : []),
+      `- **iwanttouse.com**: https://iwanttouse.com/#${encodeURIComponent(wf.id)}`,
       `- **Constituent BCD keys**: ${wf.compatCount}`,
       "",
       "## Browser Support Timeline",
@@ -334,6 +335,9 @@ export function featureToMarkdown(
     "",
     `- **Category**: ${CATEGORY_LABELS[bcd.cat]}`,
     ...(bcd.wf ? [`- **Web Feature**: [${bcd.wf}](/feature/${bcd.wf})`] : []),
+    ...((lookup.webFeature?.id ?? bcd.wf)
+      ? [`- **iwanttouse.com**: https://iwanttouse.com/#${encodeURIComponent((lookup.webFeature?.id ?? bcd.wf)!)}`]
+      : []),
     ...(mdnUrl ? [`- **MDN**: ${mdnUrl}`] : []),
     ...(bcd.spec ? [`- **Specification**: ${bcd.spec}`] : []),
     "",

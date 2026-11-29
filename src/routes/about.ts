@@ -92,6 +92,29 @@ const OPEN_DATA_LINKS: readonly ResourceLink[] = [
   },
 ];
 
+const OBSERVATORY_LINKS: readonly ResourceLink[] = [
+  {
+    label: "ChromeStatusLite",
+    href: "https://chromestatuslite.com",
+    description: "Fast, zero-JavaScript reader over Chrome Platform Status releases, origin trials, and deprecations",
+  },
+  {
+    label: "iwanttouse.com",
+    href: "https://iwanttouse.com",
+    description: "Cross-browser feature support and Baseline availability lookup across web engines",
+  },
+  {
+    label: "gendn",
+    href: "https://gendn.dev",
+    description: "Generated API reference documentation for Chrome features not yet documented on MDN",
+  },
+  {
+    label: "Chrome Platform Showcase",
+    href: "https://chrome-platform-showcase.com",
+    description: "Interactive demos of new Chrome web platform capabilities",
+  },
+];
+
 function renderAboutMarkdown(opts: {
   canonicalUrl: string;
   origin: string;
@@ -160,6 +183,10 @@ ${linkLines(ESSAY_LINKS)}
 ## Open Data & Source Code
 
 ${linkLines(OPEN_DATA_LINKS)}
+
+## Web Platform Observatory
+
+${linkLines(OBSERVATORY_LINKS)}
 `;
 }
 
@@ -227,6 +254,11 @@ export function handleAboutRoute(ctx: RouteContext): Response {
         })),
       },
       credits: OPEN_DATA_LINKS.map(({ label, href, description: d }) => ({
+        label,
+        href,
+        description: d,
+      })),
+      observatory: OBSERVATORY_LINKS.map(({ label, href, description: d }) => ({
         label,
         href,
         description: d,
@@ -326,6 +358,14 @@ export function handleAboutRoute(ctx: RouteContext): Response {
       None of this analysis would exist without the open-web maintainers behind Browser Compat Data and WebDX Baseline.
     </p>
     ${renderLinkCards(OPEN_DATA_LINKS)}
+  </section>
+
+  <section aria-labelledby="observatory-heading">
+    <h2 id="observatory-heading">Web Platform Observatory</h2>
+    <p class="about-prose">
+      Companion tools exploring web platform releases, cross-browser availability, API reference docs, and live demos.
+    </p>
+    ${renderLinkCards(OBSERVATORY_LINKS)}
   </section>`;
 
   const jsonLd = [

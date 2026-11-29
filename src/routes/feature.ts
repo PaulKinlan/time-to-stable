@@ -162,6 +162,7 @@ export async function handleFeatureRoute(
         <p class="page-lead">${escapeHtml(wf.description)}</p>
         <div class="export-links">
           ${wf.spec ? `<a class="btn" href="${escapeHtml(wf.spec)}" target="_blank" rel="noopener">Specification</a>` : ""}
+          <a class="btn" href="https://iwanttouse.com/#${escapeHtml(encodeURIComponent(wf.id))}" target="_blank" rel="noopener">iwanttouse.com</a>
           <a class="btn" href="/feature/${encodeURIComponent(wf.id)}?type=md">Markdown</a>
           <a class="btn" href="/feature/${encodeURIComponent(wf.id)}?type=json">JSON</a>
         </div>
@@ -292,6 +293,7 @@ export async function handleFeatureRoute(
       <p class="page-lead">Granular MDN Browser Compat Data support history across ${allEval.browserTimeline.length} tracked browsers.</p>
       <div class="export-links">
         ${lookup.webFeature ? `<a class="btn btn-primary" href="/feature/${encodeURIComponent(lookup.webFeature.id)}">Web Feature: ${escapeHtml(lookup.webFeature.name)}</a>` : ""}
+        ${lookup.webFeature ? `<a class="btn" href="https://iwanttouse.com/#${escapeHtml(encodeURIComponent(lookup.webFeature.id))}" target="_blank" rel="noopener">iwanttouse.com</a>` : ""}
         ${mdnUrl ? `<a class="btn" href="${escapeHtml(mdnUrl)}" target="_blank" rel="noopener">MDN Docs</a>` : ""}
         ${bcd.spec ? `<a class="btn" href="${escapeHtml(bcd.spec)}" target="_blank" rel="noopener">Spec</a>` : ""}
         <a class="btn" href="/feature/${encodeURIComponent(bcd.id)}?type=md">Markdown</a>

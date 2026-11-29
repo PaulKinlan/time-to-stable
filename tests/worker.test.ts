@@ -201,7 +201,36 @@ describe("Cloudflare Worker integration", () => {
       ctx,
     );
     assert.equal(featureWfRes.status, 200);
-    assert.ok((await featureWfRes.text()).includes("Subgrid"));
+    const featureWfHtml = await featureWfRes.text();
+    assert.ok(featureWfHtml.includes("Subgrid"));
+    assert.ok(featureWfHtml.includes('href="https://iwanttouse.com/#subgrid"'));
+
+    const featureWfMd = await (
+      await worker.fetch(
+        new Request("https://time-to-stable.example.workers.dev/feature/subgrid?type=md"),
+        env,
+        ctx,
+      )
+    ).text();
+    assert.ok(featureWfMd.includes("https://iwanttouse.com/#subgrid"));
+
+    const featureBcdHtml = await (
+      await worker.fetch(
+        new Request("https://time-to-stable.example.workers.dev/feature/css.properties.grid-template-columns.subgrid"),
+        env,
+        ctx,
+      )
+    ).text();
+    assert.ok(featureBcdHtml.includes('href="https://iwanttouse.com/#subgrid"'));
+
+    const featureBcdMd = await (
+      await worker.fetch(
+        new Request("https://time-to-stable.example.workers.dev/feature/css.properties.grid-template-columns.subgrid?type=md"),
+        env,
+        ctx,
+      )
+    ).text();
+    assert.ok(featureBcdMd.includes("https://iwanttouse.com/#subgrid"));
 
     const featureBcdRes = await worker.fetch(
       new Request("https://time-to-stable.example.workers.dev/feature/css.properties.grid-template-columns.subgrid?type=json"),
@@ -284,6 +313,27 @@ describe("Cloudflare Worker integration", () => {
     assert.ok(aboutHtml.includes("https://aifoc.us/"));
     assert.ok(aboutHtml.includes("https://bsky.app/profile/paul.kinlan.me"));
     assert.ok(aboutHtml.includes('"@type":"AboutPage"'));
+    for (const siblingUrl of [
+      "https://chromestatuslite.com",
+      "https://iwanttouse.com",
+      "https://gendn.dev",
+      "https://chrome-platform-showcase.com",
+    ]) {
+      assert.ok(aboutHtml.includes(`href="${siblingUrl}"`), `about HTML missing ${siblingUrl}`);
+    }
+
+    const homeHtml = await (
+      await worker.fetch(new Request("https://time-to-stable.example.workers.dev/"), env, ctx)
+    ).text();
+    const homeFooter = homeHtml.slice(homeHtml.indexOf('<footer class="site-footer">'));
+    for (const siblingUrl of [
+      "https://chromestatuslite.com",
+      "https://iwanttouse.com",
+      "https://gendn.dev",
+      "https://chrome-platform-showcase.com",
+    ]) {
+      assert.ok(homeFooter.includes(`href="${siblingUrl}"`), `footer missing ${siblingUrl}`);
+    }
 
     const aboutMdRes = await worker.fetch(
       new Request("https://time-to-stable.example.workers.dev/about", {
@@ -294,7 +344,12 @@ describe("Cloudflare Worker integration", () => {
     );
     assert.equal(aboutMdRes.status, 200);
     assert.ok(aboutMdRes.headers.get("content-type")?.includes("text/markdown"));
-    assert.ok((await aboutMdRes.text()).includes("# About Time to Stable"));
+    const aboutMd = await aboutMdRes.text();
+    assert.ok(aboutMd.includes("# About Time to Stable"));
+    assert.ok(aboutMd.includes("[ChromeStatusLite](https://chromestatuslite.com)"));
+    assert.ok(aboutMd.includes("[iwanttouse.com](https://iwanttouse.com)"));
+    assert.ok(aboutMd.includes("[gendn](https://gendn.dev)"));
+    assert.ok(aboutMd.includes("[Chrome Platform Showcase](https://chrome-platform-showcase.com)"));
 
     const aboutJson = (await (
       await worker.fetch(
@@ -302,8 +357,20 @@ describe("Cloudflare Worker integration", () => {
         env,
         ctx,
       )
-    ).json()) as { author: { name: string } };
+    ).json()) as {
+      author: { name: string };
+      observatory: Array<{ label: string; href: string }>;
+    };
     assert.equal(aboutJson.author.name, "Paul Kinlan");
+    assert.deepEqual(
+      aboutJson.observatory.map((item) => item.href),
+      [
+        "https://chromestatuslite.com",
+        "https://iwanttouse.com",
+        "https://gendn.dev",
+        "https://chrome-platform-showcase.com",
+      ],
+    );
 
     const coreSitemap = await (
       await worker.fetch(new Request("https://time-to-stable.example.workers.dev/sitemaps/core.xml"), env, ctx)
@@ -314,6 +381,10 @@ describe("Cloudflare Worker integration", () => {
       await worker.fetch(new Request("https://time-to-stable.example.workers.dev/llms.txt"), env, ctx)
     ).text();
     assert.ok(llmsTxt.includes("/about"));
+    assert.ok(llmsTxt.includes("[ChromeStatusLite](https://chromestatuslite.com)"));
+    assert.ok(llmsTxt.includes("[iwanttouse.com](https://iwanttouse.com)"));
+    assert.ok(llmsTxt.includes("[gendn](https://gendn.dev)"));
+    assert.ok(llmsTxt.includes("[Chrome Platform Showcase](https://chrome-platform-showcase.com)"));
 
     const notFound = await worker.fetch(
       new Request("https://time-to-stable.example.workers.dev/definitely-does-not-exist"),
